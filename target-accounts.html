@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target Accounts — Banking | Synthesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo-100: #F8FAFF;
+      --indigo-200: #E3EBFF;
+      --indigo-300: #D5DEFD;
+      --indigo-500: #8098F9;
+      --indigo-600: #465EDC;
+      --indigo-700: #2F3E96;
+      --grey-100:   #F4F6FA;
+      --grey-200:   #E6EAF4;
+      --grey-300:   #D1D6E5;
+      --grey-600:   #5969AF;
+      --dark:       #1D2041;
+      --white:      #FFFFFF;
+      --shadow:     rgba(29,32,65,0.08);
+      --font: 'Plus Jakarta Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--indigo-100);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo-600); }
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--indigo-700); }
+    .page { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      background: var(--indigo-200);
+      border: 1px solid var(--indigo-300);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    .page-header h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .page-header .subtitle { font-size: 0.9375rem; color: var(--grey-600); margin-bottom: 1rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+    .meta-badge {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--grey-300);
+      background: var(--white);
+      color: var(--grey-600);
+    }
+
+    /* SECTION HEADERS */
+    .tier-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1.25rem;
+    }
+    .tier-header:first-of-type { margin-top: 0; }
+    .tier-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.875rem;
+      border-radius: 999px;
+    }
+    .tier-p1 { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }
+    .tier-high { background: var(--indigo-200); border: 1px solid var(--indigo-300); color: var(--indigo-700); }
+    .tier-med { background: var(--grey-100); border: 1px solid var(--grey-300); color: var(--grey-600); }
+    .tier-dark { background: #fdf4ff; border: 1px solid #e9d5ff; color: #7e22ce; }
+    .tier-line { flex: 1; height: 1px; background: var(--grey-200); }
+
+    /* ACCOUNT CARDS */
+    .account-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1rem;
+    }
+    .account-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+    .account-card.priority-1 { border-left: 3px solid #f59e0b; }
+    .account-card.dark-horse { border-left: 3px solid #a855f7; }
+    .account-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .account-rank {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--indigo-100);
+      border: 1px solid var(--indigo-200);
+      color: var(--indigo-600);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .account-name { font-size: 1rem; font-weight: 600; color: var(--dark); line-height: 1.2; }
+    .account-badges { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+    .fit-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .fit-high { background: #dcfce7; border: 1px solid #86efac; color: #15803d; }
+    .fit-med-high { background: var(--indigo-200); border: 1px solid var(--indigo-300); color: var(--indigo-700); }
+    .fit-med { background: var(--grey-100); border: 1px solid var(--grey-300); color: var(--grey-600); }
+    .acv-badge { font-size: 0.75rem; font-weight: 600; color: var(--indigo-600); background: var(--indigo-100); border: 1px solid var(--indigo-200); padding: 0.2rem 0.5rem; border-radius: 999px; }
+
+    .account-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .account-stat { background: var(--grey-100); border-radius: 0.5rem; padding: 0.5rem 0.625rem; }
+    .account-stat-label { font-size: 0.6875rem; color: var(--grey-600); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.125rem; }
+    .account-stat-value { font-size: 0.875rem; font-weight: 600; color: var(--dark); }
+
+    .account-signals { margin-bottom: 0.875rem; }
+    .signals-label { font-size: 0.75rem; font-weight: 600; color: var(--grey-600); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.375rem; }
+    .signals-list { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+    .signals-list li {
+      font-size: 0.8375rem;
+      color: #3d4570;
+      display: flex;
+      gap: 0.5rem;
+      line-height: 1.5;
+    }
+    .signals-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--indigo-400);
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .entry-point {
+      background: var(--indigo-100);
+      border: 1px solid var(--indigo-200);
+      border-radius: 0.625rem;
+      padding: 0.75rem;
+    }
+    .entry-label { font-size: 0.7rem; font-weight: 600; color: var(--indigo-600); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .entry-text { font-size: 0.8375rem; color: var(--indigo-700); line-height: 1.5; }
+
+    /* QUICK REF TABLE */
+    .section {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 1px 4px var(--shadow);
+      margin-top: 2.5rem;
+    }
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .table-wrap { overflow-x: auto; border-radius: 0.75rem; border: 1px solid var(--grey-200); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th {
+      background: var(--grey-100);
+      color: var(--grey-600);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.625rem 0.875rem;
+      text-align: left;
+      border-bottom: 1px solid var(--grey-200);
+      white-space: nowrap;
+    }
+    td { padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--grey-200); color: #3d4570; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--indigo-100); }
+    .rank-cell { font-weight: 600; color: var(--dark); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      Synthesia GTM
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="#465EDC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to playbook
+    </a>
+  </nav>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="eyebrow">Prospecting</div>
+      <h1>Target Accounts</h1>
+      <div class="subtitle">30 prioritized accounts — North America focus · Working prospecting document</div>
+      <div class="meta-row">
+        <span class="meta-badge">Last updated: March 2026</span>
+        <span class="meta-badge">Ranked: Fit Score → Deal Size</span>
+        <span class="meta-badge">30 accounts</span>
+      </div>
+    </div>
+
+    <!-- PRIORITY 1 -->
+    <div class="tier-header">
+      <span class="tier-label tier-p1">⭐ Priority 1 — Start Here</span>
+      <div class="tier-line"></div>
+    </div>
+    <div class="account-grid">
+
+      <div class="account-card priority-1">
+        <div class="account-header">
+          <div>
+            <div class="account-name">JPMorgan Chase &amp; Co.</div>
+            <div class="account-badges">
+              <span class="fit-badge fit-high">High Fit</span>
+              <span class="acv-badge">$400K–$700K+ ACV</span>
+            </div>
+          </div>
+          <div class="account-rank">1</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~317,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$237B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~5,100</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Operates across all 50 states and 100+ countries — structural multilingual training need</li>
+            <li>Runs its own corporate university (JPMorgan Chase Leadership Edge) with dedicated L&D infrastructure</li>
+            <li>Significant BSA/AML compliance surface area as the largest US bank by assets</li>
+            <li>Jamie Dimon RTO mandate creates ongoing internal comms video demand</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of L&D or VP, Enterprise Learning Strategy. Frame around compliance module velocity — JPMC refreshes hundreds of mandatory training modules annually.</div>
+        </div>
+      </div>
+
+      <div class="account-card priority-1">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Bank of America</div>
+            <div class="account-badges">
+              <span class="fit-badge fit-high">High Fit</span>
+              <span class="acv-badge">$300K–$500K ACV</span>
+            </div>
+          </div>
+          <div class="account-rank">2</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~213,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$101B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~3,800</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Life Skills program and "Pathways" initiative show heavy L&D investment</li>
+            <li>Significant multilingual workforce across Southeast/Southwest markets (Spanish-language need)</li>
+            <li>Named Articulate 360 customer — mature eLearning infrastructure in place</li>
+            <li>Active in wealth management expansion requiring rep training at scale (Merrill Lynch)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Global L&D or Head of Talent Development. Secondary: Head of Compliance Training given BSA/AML examination obligations.</div>
+        </div>
+      </div>
+
+      <div class="account-card priority-1">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Wells Fargo</div>
+            <div class="account-badges">
+              <span class="fit-badge fit-high">High Fit</span>
+              <span class="acv-badge">$300K–$500K ACV</span>
+            </div>
+          </div>
+          <div class="account-rank">3</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~217,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$82B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~4,500</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Under OCC asset cap since 2018 — compliance training investment above-average given regulatory scrutiny</li>
+            <li>Named Articulate 360 customer — mature LMS/eLearning infrastructure</li>
+            <li>High teller turnover creates perpetual onboarding content need across 4,500 branches</li>
+            <li>Post-fake-accounts scandal, compliance training documentation is a board-level priority</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of Compliance Training or Chief Learning Officer. The regulatory scrutiny angle is a high-credibility opener.</div>
+        </div>
+      </div>
+
+      <div class="account-card priority-1">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Citigroup</div>
+            <div class="account-badges">
+              <span class="fit-badge fit-high">High Fit</span>
+              <span class="acv-badge">$300K–$550K ACV</span>
+            </div>
+          </div>
+          <div class="account-rank">4</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~239,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$81B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Countries</div><div class="account-stat-value">160+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Citi "Transformation" initiative — multi-year regulatory remediation program; training and documentation are central pillars</li>
+            <li>Highest international footprint of any US bank: 160+ countries = structural multilingual training need that maps directly to Synthesia's language capability</li>
+            <li>Ongoing OCC consent order compliance investment</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of Global Learning or VP, Transformation Training. The multinational angle (160+ countries) is the strongest hook — multilingual video at Citi's scale is structurally impossible with human voiceover.</div>
+        </div>
+      </div>
+
+      <div class="account-card priority-1">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Capital One Financial</div>
+            <div class="account-badges">
+              <span class="fit-badge fit-high">High Fit</span>
+              <span class="acv-badge">$150K–$250K ACV</span>
+            </div>
+          </div>
+          <div class="account-rank">5</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~52,600</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$40B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~250</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Most technology-forward large bank — highest likelihood of early AI tool adoption</li>
+            <li>Pending Discover acquisition would be largest bank M&A in years, creating immediate post-merger integration training need</li>
+            <li>Runs internal "Tech College" training programs</li>
+            <li>Self-described as "a tech company that happens to be a bank" — IT security objections likely lower than traditional banks</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of Learning &amp; Development or VP, People &amp; Talent. Secondary: Head of Sales Enablement. Lead with tech-forward framing and M&A integration angle.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HIGH FIT -->
+    <div class="tier-header">
+      <span class="tier-label tier-high">High Fit Accounts</span>
+      <div class="tier-line"></div>
+    </div>
+    <div class="account-grid">
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">US Bancorp (U.S. Bank)</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$150K–$250K ACV</span></div>
+          </div>
+          <div class="account-rank">6</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~70,263</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$26.8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~2,200</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Recent acquisition of MUFG Union Bank (2023) created significant post-merger integration training need — that wave is ongoing</li>
+            <li>Midwest/West footprint with multilingual markets (Spanish, Vietnamese, Hmong)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">VP, Enterprise Learning. Frame around post-MUFG integration training modernization.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Truist Financial</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$120K–$200K ACV</span></div>
+          </div>
+          <div class="account-rank">7</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~52,294</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$20.8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~2,000</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Formed from BB&T/SunTrust merger (2019) — integration of two banks' training content libraries is a multi-year effort still underway</li>
+            <li>Southeast multilingual market (Spanish-speaking workforce)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">SVP, Learning &amp; Organizational Development. Post-merger content consolidation is the hook.</div>
+        </div>
+      </div>
+
+      <div class="account-card dark-horse">
+        <div class="account-header">
+          <div>
+            <div class="account-name">TD Bank (US Operations)</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$100K–$175K ACV</span></div>
+          </div>
+          <div class="account-rank">8</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">US Employees</div><div class="account-stat-value">~25–30K</div></div>
+          <div class="account-stat"><div class="account-stat-label">US Branches</div><div class="account-stat-value">~1,100</div></div>
+          <div class="account-stat"><div class="account-stat-label">AML Fine</div><div class="account-stat-value">$3B+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>TD Bank US entered a DOJ/FinCEN consent order in late 2024 (largest AML penalty in US bank history) — mandates comprehensive compliance training rebuild under regulatory oversight</li>
+            <li>Bilingual East Coast workforce (Spanish, French-Canadian)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point — Highest Urgency in the List</div>
+          <div class="entry-text">Head of Compliance Training or Chief Compliance Officer. The AML consent order is the opener — their next examination will scrutinize training quality directly.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">PNC Financial Services</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$130K–$220K ACV</span></div>
+          </div>
+          <div class="account-rank">9</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~61,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$21B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~2,300</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Acquired BBVA USA (2021) — multi-year integration still underway</li>
+            <li>Active cost management initiative (targeting $450M in savings) — AI video's cost reduction story maps directly</li>
+            <li>Significant Hispanic customer base in BBVA markets (Texas, Arizona, California)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">VP Learning or Head of Retail Banking Training. Lead with efficiency ROI — they are actively cutting costs.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Goldman Sachs</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$100K–$175K ACV</span></div>
+          </div>
+          <div class="account-rank">10</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~46,500</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$53.5B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Major Offices</div><div class="account-stat-value">5+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Marcus consumer banking and Asset Management divisions scaled significantly, creating new training needs</li>
+            <li>Goldman University (internal L&D org) is well-resourced</li>
+            <li>Premium brand requires premium avatar quality</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Goldman University or VP, Talent &amp; Development. Lead with professional avatar quality — Goldman's brand is premium; they won't accept low-quality video.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Morgan Stanley</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$150K–$275K ACV</span></div>
+          </div>
+          <div class="account-rank">11</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~100,907</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$61.7B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Locations</div><div class="account-stat-value">~1,000</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Named Articulate 360 customer — LMS infrastructure confirmed mature</li>
+            <li>Wealth management FA onboarding and continuing education is a documented training priority</li>
+            <li>Integrating E*Trade and Eaton Vance acquisitions — ongoing integration training need</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of Advisor Development or Director of Field Training. FA onboarding + Articulate adjacency (Synthesia as complement) is the cleanest opener.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">American Express</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$120K–$200K ACV</span></div>
+          </div>
+          <div class="account-rank">12</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~75,100</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$65.9B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Countries</div><div class="account-stat-value">130+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>One of the largest call center workforces in financial services — high-volume onboarding with rapid turnover</li>
+            <li>Strong international footprint with multilingual requirements</li>
+            <li>Early enterprise tech adopter historically</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">VP, Customer Experience Training or Head of Commercial Sales Enablement. Call center onboarding volume + multilingual angle.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">Fidelity Investments</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$120K–$200K ACV</span></div>
+          </div>
+          <div class="account-rank">13</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~84,831</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$28.8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Employers Served</div><div class="account-stat-value">25,000+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Workplace Investing division serves 25,000+ employers — content at significant scale</li>
+            <li>FINRA continuing education for registered reps</li>
+            <li>Private company = faster procurement decisions</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">Head of Associate Learning &amp; Development or Director of Institutional Training.</div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div>
+            <div class="account-name">USAA</div>
+            <div class="account-badges"><span class="fit-badge fit-high">High Fit</span><span class="acv-badge">$90K–$150K ACV</span></div>
+          </div>
+          <div class="account-rank">14</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~40,055</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$38.8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Members</div><div class="account-stat-value">13M+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Content Signals</div>
+          <ul class="signals-list">
+            <li>Serves 13M+ members — member education and internal training both at scale</li>
+            <li>Significant remote workforce requiring digital-first content delivery</li>
+            <li>Insurance + banking combination creates broad training mandate (FINRA + insurance + bank compliance)</li>
+          </ul>
+        </div>
+        <div class="entry-point">
+          <div class="entry-label">Entry Point</div>
+          <div class="entry-text">VP, Associate Learning &amp; Development. Remote workforce + member education angle.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MEDIUM-HIGH FIT -->
+    <div class="tier-header">
+      <span class="tier-label tier-med">Medium-High Fit Accounts (#15–22)</span>
+      <div class="tier-line"></div>
+    </div>
+    <div class="account-grid">
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Citizens Financial Group</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">15</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~17,287</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$12.4B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~1,100</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Head of Learning &amp; Development. Frame around modernizing content infrastructure post-IPO. New England multilingual workforce (Portuguese, Spanish).</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Fifth Third Bank</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">16</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~19,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$8.7B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~1,080</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">VP, Talent Development. Integration content and digital transformation training angle. Southeast expansion into multilingual markets.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Regions Financial</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">17</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~19,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$7.6B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~1,300</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Head of Retail Banking Training. Southeast footprint = highest concentration of Spanish-speaking workforce in US banking. Multilingual + teller onboarding angle.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">KeyCorp (KeyBank)</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$55K–$90K ACV</span></div></div>
+          <div class="account-rank">18</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~18,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$6.6B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~1,000</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Director of Learning &amp; Development. Post-Scotiabank integration comms + Pacific Northwest multilingual angle (Spanish, Vietnamese, Mandarin).</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Huntington Bancshares</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">19</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~19,932</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$7.7B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~970</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">VP, Enterprise Learning. Post-TCF Financial acquisition (2021) integration content modernization. Detroit/Dearborn area multilingual workforce (Arabic, Spanish).</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">M&T Bank</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$70K–$110K ACV</span></div></div>
+          <div class="account-rank">20</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~22,354</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$13.5B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~1,000</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Head of Learning &amp; Development. Acquired People's United Financial (2022) — integration content is the opener. Mid-Atlantic Hispanic workforce (NYC, NJ, DC).</div></div>
+      </div>
+
+      <div class="account-card dark-horse">
+        <div class="account-header">
+          <div><div class="account-name">Navy Federal Credit Union</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">21</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~24,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Members</div><div class="account-stat-value">14M+</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">350+</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Why This Is a Dark Horse</div>
+          <ul class="signals-list">
+            <li>World's largest credit union by assets ($180B+) — serves military at global installations including Bahrain, Cuba, Djibouti, Greece, Guam, Japan, Korea</li>
+            <li>Multilingual training is operational reality (Japanese, Korean, German, Italian, Spanish)</li>
+            <li>Most AI video vendors ignore credit unions entirely — underserved account with enterprise-grade need</li>
+          </ul>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">VP, Member Experience Training or Head of Employee Development. Global multilingual footprint is the strongest angle.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Charles Schwab</div><div class="account-badges"><span class="fit-badge fit-med-high">Med-High Fit</span><span class="acv-badge">$80K–$130K ACV</span></div></div>
+          <div class="account-rank">22</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~32,100</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$18.8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branch Offices</div><div class="account-stat-value">~350</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Head of Advisor Training or Director, Branch Learning. TD Ameritrade integration content refresh + FINRA CE requirements.</div></div>
+      </div>
+
+    </div>
+
+    <!-- MEDIUM FIT -->
+    <div class="tier-header">
+      <span class="tier-label tier-med">Medium Fit Accounts (#23–30)</span>
+      <div class="tier-line"></div>
+    </div>
+    <div class="account-grid">
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">TIAA</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$50K–$80K ACV</span></div></div>
+          <div class="account-rank">23</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~15,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$8B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Offices</div><div class="account-stat-value">4 major</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Serves higher education and nonprofit sectors. Active in wealth management expansion. Participant education video content (retirement products) is a high-value use case adjacent to internal training.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">New York Life</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$60K–$100K ACV</span></div></div>
+          <div class="account-rank">24</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~20,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$17B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Agents</div><div class="account-stat-value">~10,000</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Largest mutual life insurer in the US — massive agent training and onboarding need. State-by-state insurance licensing requirements drive compliance training complexity.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Northwestern Mutual</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$50K–$80K ACV</span></div></div>
+          <div class="account-rank">25</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~15,000</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$38B</div></div>
+          <div class="account-stat"><div class="account-stat-label">District Offices</div><div class="account-stat-value">~350</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Revenue hit $38B in 2024 (record). Onboards thousands of new advisors annually. Insurance + investment licensing training complexity. Strong brand = high quality bar for content.</div></div>
+      </div>
+
+      <div class="account-card dark-horse">
+        <div class="account-header">
+          <div><div class="account-name">Zions Bancorporation</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$40K–$70K ACV</span></div></div>
+          <div class="account-rank">26</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~9,406</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$4.99B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Subsidiaries</div><div class="account-stat-value">7 brands</div></div>
+        </div>
+        <div class="account-signals">
+          <div class="signals-label">Why This Is a Dark Horse</div>
+          <ul class="signals-list">
+            <li>Operates as a holding company with 7 distinctly branded subsidiary banks — every compliance module must be produced in 7 brand-consistent versions</li>
+            <li>Content volume problem is disproportionate to their size — most reps won't see it coming from a $5B bank</li>
+          </ul>
+        </div>
+        <div class="entry-point"><div class="entry-label">Pitch</div><div class="entry-text">"You're not producing training for one bank — you're producing it for seven. What does that do to your team's bandwidth?"</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">First Horizon National</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$35K–$60K ACV</span></div></div>
+          <div class="account-rank">27</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~7,800</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$3.1B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~400</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Terminated merger with TD Bank in 2023 after $200M breakup fee — now operating independently with refreshed strategic plan. Post-failed-merger reorientation training + Southeast multilingual markets.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Wintrust Financial</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$30K–$55K ACV</span></div></div>
+          <div class="account-rank">28</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~6,500</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$3.97B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Subsidiaries</div><div class="account-stat-value">15+ banks</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Community-bank holding company with 15+ subsidiary banks — same multi-brand content volume multiplier as Zions. Chicago market multilingual workforce (Spanish, Polish, Vietnamese).</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Associated Banc-Corp</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$25K–$45K ACV</span></div></div>
+          <div class="account-rank">29</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~4,500</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$1.9B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~200</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Midwest community-bank scale with enterprise ambitions. Smaller L&D team = more likely to look for scalable external tools vs. build internal capacity.</div></div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-header">
+          <div><div class="account-name">Cullen/Frost Bankers (Frost Bank)</div><div class="account-badges"><span class="fit-badge fit-med">Medium Fit</span><span class="acv-badge">$25K–$45K ACV</span></div></div>
+          <div class="account-rank">30</div>
+        </div>
+        <div class="account-stats">
+          <div class="account-stat"><div class="account-stat-label">Employees</div><div class="account-stat-value">~5,200</div></div>
+          <div class="account-stat"><div class="account-stat-label">Revenue</div><div class="account-stat-value">~$2.1B</div></div>
+          <div class="account-stat"><div class="account-stat-label">Branches</div><div class="account-stat-value">~190</div></div>
+        </div>
+        <div class="entry-point"><div class="entry-label">Entry Point</div><div class="entry-text">Serves a heavily bilingual Texas market — Spanish/English compliance training is not optional, it's a workforce reality. Strong community bank culture = likely to invest in employee training quality.</div></div>
+      </div>
+
+    </div>
+
+    <!-- QUICK REF TABLE -->
+    <div class="section">
+      <div class="section-title">Quick-Reference Ranking Table</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Company</th><th>Fit Score</th><th>Employees</th><th>Est. ACV</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank-cell">1</td><td><strong>JPMorgan Chase</strong></td><td><span class="fit-badge fit-high">HIGH</span></td><td>317,000</td><td>$400K–$700K+</td><td>P1</td></tr>
+            <tr><td class="rank-cell">2</td><td><strong>Bank of America</strong></td><td><span class="fit-badge fit-high">HIGH</span></td><td>213,000</td><td>$300K–$500K</td><td>P1</td></tr>
+            <tr><td class="rank-cell">3</td><td><strong>Wells Fargo</strong></td><td><span class="fit-badge fit-high">HIGH</span></td><td>217,000</td><td>$300K–$500K</td><td>P1</td></tr>
+            <tr><td class="rank-cell">4</td><td><strong>Citigroup</strong></td><td><span class="fit-badge fit-high">HIGH</span></td><td>239,000</td><td>$300K–$550K</td><td>P1</td></tr>
+            <tr><td class="rank-cell">5</td><td><strong>Capital One</strong></td><td><span class="fit-badge fit-high">HIGH</span></td><td>52,600</td><td>$150K–$250K</td><td>P1</td></tr>
+            <tr><td class="rank-cell">6</td><td>US Bancorp</td><td><span class="fit-badge fit-high">HIGH</span></td><td>70,263</td><td>$150K–$250K</td><td></td></tr>
+            <tr><td class="rank-cell">7</td><td>Truist Financial</td><td><span class="fit-badge fit-high">HIGH</span></td><td>52,294</td><td>$120K–$200K</td><td></td></tr>
+            <tr><td class="rank-cell">8</td><td>TD Bank US</td><td><span class="fit-badge fit-high">HIGH</span></td><td>~25–30K US</td><td>$100K–$175K</td><td>🔮 Dark Horse</td></tr>
+            <tr><td class="rank-cell">9</td><td>PNC Financial</td><td><span class="fit-badge fit-high">HIGH</span></td><td>~61,000</td><td>$130K–$220K</td><td></td></tr>
+            <tr><td class="rank-cell">10</td><td>Goldman Sachs</td><td><span class="fit-badge fit-high">HIGH</span></td><td>46,500</td><td>$100K–$175K</td><td></td></tr>
+            <tr><td class="rank-cell">11</td><td>Morgan Stanley</td><td><span class="fit-badge fit-high">HIGH</span></td><td>100,907</td><td>$150K–$275K</td><td></td></tr>
+            <tr><td class="rank-cell">12</td><td>American Express</td><td><span class="fit-badge fit-high">HIGH</span></td><td>75,100</td><td>$120K–$200K</td><td></td></tr>
+            <tr><td class="rank-cell">13</td><td>Fidelity Investments</td><td><span class="fit-badge fit-high">HIGH</span></td><td>84,831</td><td>$120K–$200K</td><td></td></tr>
+            <tr><td class="rank-cell">14</td><td>USAA</td><td><span class="fit-badge fit-high">HIGH</span></td><td>40,055</td><td>$90K–$150K</td><td></td></tr>
+            <tr><td class="rank-cell">15</td><td>Citizens Financial</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>17,287</td><td>$60K–$100K</td><td></td></tr>
+            <tr><td class="rank-cell">16</td><td>Fifth Third Bank</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>~19,000</td><td>$60K–$100K</td><td></td></tr>
+            <tr><td class="rank-cell">17</td><td>Regions Financial</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>~19,000</td><td>$60K–$100K</td><td></td></tr>
+            <tr><td class="rank-cell">18</td><td>KeyCorp</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>~18,000</td><td>$55K–$90K</td><td></td></tr>
+            <tr><td class="rank-cell">19</td><td>Huntington Bancshares</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>19,932</td><td>$60K–$100K</td><td></td></tr>
+            <tr><td class="rank-cell">20</td><td>M&T Bank</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>22,354</td><td>$70K–$110K</td><td></td></tr>
+            <tr><td class="rank-cell">21</td><td>Navy Federal CU</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>~24,000</td><td>$60K–$100K</td><td>🔮 Dark Horse</td></tr>
+            <tr><td class="rank-cell">22</td><td>Charles Schwab</td><td><span class="fit-badge fit-med-high">MED-HIGH</span></td><td>32,100</td><td>$80K–$130K</td><td></td></tr>
+            <tr><td class="rank-cell">23</td><td>TIAA</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~15,000</td><td>$50K–$80K</td><td></td></tr>
+            <tr><td class="rank-cell">24</td><td>New York Life</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~20,000</td><td>$60K–$100K</td><td></td></tr>
+            <tr><td class="rank-cell">25</td><td>Northwestern Mutual</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~15,000</td><td>$50K–$80K</td><td></td></tr>
+            <tr><td class="rank-cell">26</td><td>Zions Bancorporation</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>9,406</td><td>$40K–$70K</td><td>🔮 Dark Horse</td></tr>
+            <tr><td class="rank-cell">27</td><td>First Horizon</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~7,800</td><td>$35K–$60K</td><td></td></tr>
+            <tr><td class="rank-cell">28</td><td>Wintrust Financial</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~6,500</td><td>$30K–$55K</td><td></td></tr>
+            <tr><td class="rank-cell">29</td><td>Associated Banc-Corp</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~4,500</td><td>$25K–$45K</td><td></td></tr>
+            <tr><td class="rank-cell">30</td><td>Cullen/Frost Bankers</td><td><span class="fit-badge fit-med">MEDIUM</span></td><td>~5,200</td><td>$25K–$45K</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

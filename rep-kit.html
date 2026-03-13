@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rep Enablement Kit — Banking | Synthesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo-100: #F8FAFF;
+      --indigo-200: #E3EBFF;
+      --indigo-300: #D5DEFD;
+      --indigo-500: #8098F9;
+      --indigo-600: #465EDC;
+      --indigo-700: #2F3E96;
+      --grey-100:   #F4F6FA;
+      --grey-200:   #E6EAF4;
+      --grey-300:   #D1D6E5;
+      --grey-600:   #5969AF;
+      --dark:       #1D2041;
+      --white:      #FFFFFF;
+      --shadow:     rgba(29,32,65,0.08);
+      --font: 'Plus Jakarta Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--indigo-100);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo-600); }
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--indigo-700); }
+    .page { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      background: var(--indigo-200);
+      border: 1px solid var(--indigo-300);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    .page-header h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .page-header .subtitle { font-size: 0.9375rem; color: var(--grey-600); }
+    .callout {
+      margin-top: 1.25rem;
+      padding: 0.875rem 1.25rem;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      color: #92400e;
+      font-weight: 500;
+    }
+    .content { display: flex; flex-direction: column; gap: 2rem; }
+    .section {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    p { font-size: 0.9375rem; color: #3d4570; line-height: 1.7; margin-bottom: 0.875rem; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--dark); font-weight: 600; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0; }
+    ul li {
+      display: flex;
+      gap: 0.625rem;
+      font-size: 0.9375rem;
+      color: #3d4570;
+      line-height: 1.6;
+    }
+    ul li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--indigo-500);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* PAIN POINT CARDS */
+    .pain-card {
+      border: 1px solid var(--grey-200);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .pain-card:last-child { margin-bottom: 0; }
+    .pain-header {
+      background: var(--grey-100);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pain-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--indigo-600);
+      color: white;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pain-header-title { font-weight: 600; font-size: 0.9375rem; color: var(--dark); }
+    .pain-body { padding: 1.25rem; }
+    .pain-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--grey-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.375rem;
+    }
+    .pain-quote {
+      background: var(--indigo-100);
+      border-left: 3px solid var(--indigo-500);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--indigo-700);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .pain-solve {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 0.625rem;
+      padding: 0.875rem 1rem;
+      margin-top: 0.75rem;
+    }
+    .pain-solve-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #15803d;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.375rem;
+    }
+    .pain-solve p { color: #166534; margin-bottom: 0; }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; border-radius: 0.75rem; border: 1px solid var(--grey-200); margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th {
+      background: var(--grey-100);
+      color: var(--grey-600);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--grey-200); color: #3d4570; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--indigo-100); }
+
+    /* QUESTIONS */
+    .q-group { margin-bottom: 1.5rem; }
+    .q-group-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--indigo-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .q-item {
+      border: 1px solid var(--grey-200);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.625rem;
+      background: var(--grey-100);
+    }
+    .q-item:last-child { margin-bottom: 0; }
+    .q-text { font-weight: 500; color: var(--dark); font-size: 0.9375rem; margin-bottom: 0.375rem; }
+    .q-note { font-size: 0.8125rem; color: var(--grey-600); font-style: italic; }
+
+    /* OBJECTIONS */
+    .obj-card {
+      border: 1px solid var(--grey-200);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .obj-card:last-child { margin-bottom: 0; }
+    .obj-header {
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      padding: 0.875rem 1.25rem;
+    }
+    .obj-header-label { font-size: 0.75rem; font-weight: 600; color: #991b1b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .obj-header-title { font-weight: 600; font-size: 0.9375rem; color: #7f1d1d; }
+    .obj-body { padding: 1.25rem; }
+    .obj-why { font-size: 0.875rem; color: var(--grey-600); margin-bottom: 0.875rem; font-style: italic; }
+    .obj-response {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 0.625rem;
+      padding: 1rem;
+    }
+    .obj-response-label { font-size: 0.75rem; font-weight: 600; color: #15803d; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .obj-response p { color: #166534; font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .obj-response p:last-child { margin-bottom: 0; }
+    .obj-proof {
+      margin-top: 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    /* EMAIL TEMPLATES */
+    .email-card {
+      border: 1px solid var(--grey-200);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .email-card:last-child { margin-bottom: 0; }
+    .email-header {
+      background: var(--darker);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .email-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .email-header-info {}
+    .email-header-label { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 0.125rem; }
+    .email-header-subject { font-weight: 600; font-size: 0.9375rem; color: white; }
+    .email-body {
+      padding: 1.5rem;
+      background: #fafafa;
+      font-size: 0.9rem;
+      color: #3d4570;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      font-family: var(--font);
+    }
+    .email-note {
+      padding: 0.75rem 1.25rem;
+      background: var(--grey-100);
+      border-top: 1px solid var(--grey-200);
+      font-size: 0.8125rem;
+      color: var(--grey-600);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      Synthesia GTM
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="#465EDC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to playbook
+    </a>
+  </nav>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="eyebrow">Sales Enablement</div>
+      <h1>Rep Enablement Kit</h1>
+      <div class="subtitle">Banking Vertical · Ready-to-Deploy Sales Play</div>
+      <div class="callout">📋 Read this the morning of the call. Everything in here is specific to banking buyers.</div>
+    </div>
+
+    <div class="content">
+
+      <!-- VERTICAL SNAPSHOT -->
+      <div class="section">
+        <div class="section-title">Vertical Snapshot</div>
+        <p>Banking L&D sits at the intersection of regulatory obligation and operational chaos: compliance training is federally mandated, perpetually outdated, and produced at a fraction of the speed regulations demand. The industry spends over $200 million annually on compliance at large banks alone, yet most training content is still delivered as narrated slide decks — not because video isn't better, but because producing video at the volume and velocity banking requires has been structurally impossible with traditional tools.</p>
+        <p>That's changing: AI video removes the production bottleneck and lets compliance and L&D teams update a module the same day a regulation changes, in 160+ languages, without a studio.</p>
+      </div>
+
+      <!-- PAIN POINTS -->
+      <div class="section">
+        <div class="section-title">Top 3 Pain Points + Synthesia Solution</div>
+
+        <div class="pain-card">
+          <div class="pain-header">
+            <div class="pain-num">1</div>
+            <div class="pain-header-title">Compliance Training Can't Keep Pace with Regulatory Velocity</div>
+          </div>
+          <div class="pain-body">
+            <div class="pain-label">The Banking Language</div>
+            <div class="pain-quote">"We have 12 new BSA/AML modules to rebuild after the FinCEN update, and our internal team has a 6-week backlog. The exam is in Q3."</div>
+            <div class="pain-label">The Pressure Behind It</div>
+            <p>BSA/AML, FINRA Rule 3310, CFPB Section 1071, OCC examination standards — banking compliance teams are rebuilding training content constantly. The 61% increase in employee time spent on compliance activities between 2013 and 2023 tracks directly to content volume demand. Regulators imposed $4.5 billion in fines on banks in 2024. A training module that's 60 days behind a regulatory update is a liability.</p>
+            <div class="pain-solve">
+              <div class="pain-solve-label">What Synthesia Solves</div>
+              <p>The same-day update cycle. When a regulation changes, a compliance training manager can update the script, render a new video in minutes, and push it to the LMS before end of day. No studio booking, no voiceover rescheduling, no production queue. Video versioning gives compliance teams an audit-ready record of what the training said on any given date — directly useful during OCC or FinCEN examinations.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-header">
+            <div class="pain-num">2</div>
+            <div class="pain-header-title">Teller and Branch Staff Onboarding is a Perpetual, Expensive Cycle</div>
+          </div>
+          <div class="pain-body">
+            <div class="pain-label">The Banking Language</div>
+            <div class="pain-quote">"We onboard 400 new tellers a quarter. Sixty percent are gone within a year. We're running the same training program on repeat and can't afford to make it better because it'll just need to be remade again."</div>
+            <div class="pain-label">The Pressure Behind It</div>
+            <p>60% of retail bank tellers leave within 12 months; 15% within 90 days. Banks take 40–45 days to fill each vacancy. Onboarding costs a minimum of $4,000 per hire in direct costs alone — and the average bank runs this cycle continuously across thousands of branches. The onboarding content itself is often stale, inconsistent across branches, and delivered via inconsistent managers rather than standardized video.</p>
+            <div class="pain-solve">
+              <div class="pain-solve-label">What Synthesia Solves</div>
+              <p>Standardized video onboarding at scale: every new teller at every branch sees the same high-quality content. Video modules can be updated quarterly without a production budget. And because Synthesia supports 160+ languages, banks with Spanish-speaking frontline staff can deliver native-language onboarding without hiring bilingual trainers or contracting separate translation/voiceover work.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-header">
+            <div class="pain-num">3</div>
+            <div class="pain-header-title">Post-M&A Integration Training Creates a Content Emergency</div>
+          </div>
+          <div class="pain-body">
+            <div class="pain-label">The Banking Language</div>
+            <div class="pain-quote">"We closed the acquisition 90 days ago. We have 3,000 new employees who don't know our systems, our compliance requirements, or our culture. Our L&D team has six people."</div>
+            <div class="pain-label">The Pressure Behind It</div>
+            <p>US banking saw 130 completed M&A transactions in 2024, with H1 2025 deal value at the highest level since 2021. Each merger creates an immediate, large-scale need for unified training, rebranded compliance modules, new system training, and culture integration content — typically under a 90–120 day timeline to satisfy regulators. A six-person L&D team cannot produce the content volume an acquisition demands using traditional methods.</p>
+            <div class="pain-solve">
+              <div class="pain-solve-label">What Synthesia Solves</div>
+              <p>Content production velocity at M&A speed: L&D teams can produce 10x more video content in the same time window without increasing headcount. Existing modules can be rebranded in hours, not weeks. The platform's enterprise management layer supports content governance across legacy and acquired entities — tracking who completed what, in which entity, under which compliance program.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUYING TRIGGERS -->
+      <div class="section">
+        <div class="section-title">Key Buying Triggers</div>
+        <p>Watch for these signals before reaching out — each compresses the sales cycle:</p>
+        <ul>
+          <li><strong>New regulatory guidance</strong> with a compliance deadline (CFPB 1071 Tier 1: July 2026; any new FinCEN/OCC update)</li>
+          <li><strong>Regulatory consent order or enforcement action</strong> — highest urgency; see TD Bank AML case as template</li>
+          <li><strong>Announced or closed M&A transaction</strong> — engage within 30 days of announcement</li>
+          <li><strong>LMS migration or renewal</strong> — content creation toolset is often re-evaluated simultaneously</li>
+          <li><strong>L&D leadership hire</strong> — new VP of L&D or CLO frequently conducts a tech stack audit within 90 days</li>
+          <li><strong>New product launch</strong> requiring frontline training at scale</li>
+          <li><strong>Branch expansion</strong> into new markets — especially bilingual/multilingual geographic markets</li>
+          <li><strong>International expansion or offshore operations growth</strong> — multilingual at scale is structurally impossible with human voiceover alone</li>
+          <li><strong>Rebranding initiative</strong> — all existing training content needs to be updated; full content rebuild at volume</li>
+          <li><strong>Internal comms leadership hire</strong> — often triggers content strategy review</li>
+        </ul>
+      </div>
+
+      <!-- BUYING COMMITTEE -->
+      <div class="section">
+        <div class="section-title">Buying Committee Map</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Role</th><th>Function</th><th>Stance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>VP / Director, L&D or Talent Development</strong></td><td>Champion — owns the content creation workflow problem</td><td>Wants it; needs air cover</td></tr>
+              <tr><td><strong>Head of Compliance Training</strong></td><td>Champion or strong influencer — most urgent use case</td><td>Urgency-driven; budget authority for compliance content</td></tr>
+              <tr><td><strong>Head of Internal Communications</strong></td><td>Secondary champion — video for org-wide comms</td><td>Interested; may have separate budget</td></tr>
+              <tr><td><strong>VP Sales Enablement</strong></td><td>Use-case champion for commercial/wealth banking reps</td><td>Strong advocate if you get to them</td></tr>
+              <tr><td><strong>IT / InfoSec</strong></td><td>Blocker — reviews all SaaS vendors for data handling, cloud security, AI risk</td><td>Lead with SOC 2 Type II + ISO 27001 + ISO 42001 certifications upfront</td></tr>
+              <tr><td><strong>Legal / Compliance (policy team)</strong></td><td>Occasional blocker — AI-generated content raises "authenticity" questions</td><td>Address proactively: human-authored scripts, no AI hallucination, avatar ≠ deepfake</td></tr>
+              <tr><td><strong>Procurement</strong></td><td>Process gate — not a decision-maker but can stall</td><td>Engage early with pricing framework</td></tr>
+              <tr><td><strong>CHRO or CLO</strong></td><td>Economic buyer at large banks</td><td>Rarely in early meetings; champion must brief them</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem;"><strong>Primary champion:</strong> The L&D Director/VP — they feel the production bottleneck daily and understand the ROI math. They're typically not the economic buyer but have strong influence on the decision.</p>
+        <p><strong>Who blocks and why:</strong> IT/InfoSec blocks on cloud data handling and AI model training. Counter-strategy: lead with Synthesia's Trust Center, SOC 2 Type II, ISO 27001, enterprise data isolation — request an InfoSec review meeting early, don't wait for them to surface as a late-stage blocker.</p>
+      </div>
+
+      <!-- DISCOVERY QUESTIONS -->
+      <div class="section">
+        <div class="section-title">10 Discovery Questions</div>
+
+        <div class="q-group">
+          <div class="q-group-label">Situation / Pain — Expose Workflow Gaps</div>
+          <div class="q-item">
+            <div class="q-text">"Walk me through what happens when a regulatory update — say a new FinCEN guidance — requires you to update your BSA/AML training. What's the actual timeline from guidance to updated content in your LMS?"</div>
+            <div class="q-note">Surfaces production bottleneck and compliance lag time — core urgency driver</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"How much of your compliance training content is currently delivered in video versus slide-based eLearning? And is that a deliberate choice, or more a function of what's been feasible to produce?"</div>
+            <div class="q-note">Surfaces the feasibility gap vs. preference gap — most banks want video but can't produce it at scale</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"For your branch staff onboarding — tellers, personal bankers — is that content currently standardized across all locations, or does delivery vary by branch or region?"</div>
+            <div class="q-note">Surfaces the consistency problem in distributed workforce training</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"What percentage of your frontline workforce needs training content in a language other than English? And how are you delivering that today?"</div>
+            <div class="q-note">Surfaces the multilingual gap — most banks are doing this manually or not at all</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"When you've gone through acquisitions, how long does it typically take to get the acquired employees up to speed on your compliance requirements and internal systems? What's the biggest bottleneck there?"</div>
+            <div class="q-note">Surfaces M&A integration training pain — highly resonant at banks that have grown by acquisition</div>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <div class="q-group-label">Implication — Quantify Cost of Inaction</div>
+          <div class="q-item">
+            <div class="q-text">"If a new OCC or FINRA requirement came in tomorrow with a 60-day compliance deadline — how many training modules would need to be rebuilt, and what does that do to your team's bandwidth for everything else?"</div>
+            <div class="q-note">Forces the buyer to self-quantify the production bottleneck's cost</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"Given your teller turnover rate, how many new employees are you effectively onboarding in a 12-month period across all branches? And what does it cost your team to keep that onboarding content current?"</div>
+            <div class="q-note">Forces quantification of the perpetual onboarding content burden</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"In your last examination — or in preparing for the next one — how much of your prep time went into documenting that training content was current and complete? Is that a process that runs smoothly, or does it create anxiety?"</div>
+            <div class="q-note">Surfaces the audit-readiness pain and creates urgency around documentation/version control</div>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <div class="q-group-label">Landmine — Create Doubt About Current Approach</div>
+          <div class="q-item">
+            <div class="q-text">"When was the last time you updated your compliance training modules — specifically for something like BSA/AML or your fair lending training? How long did that take from decision to deployment?"</div>
+            <div class="q-note">If the answer is "6 months" or "we haven't updated in 2 years," the landmine is already live</div>
+          </div>
+          <div class="q-item">
+            <div class="q-text">"If your examiners asked you to demonstrate that every employee in a specific role completed the updated version of your training — not an earlier version — how quickly could you produce that documentation? Is your LMS tracking at that level of granularity?"</div>
+            <div class="q-note">Surfaces version-control and audit-trail gaps — directly relevant to Synthesia's content management capability</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBJECTIONS -->
+      <div class="section">
+        <div class="section-title">Top 5 Objections + Responses</div>
+
+        <div class="obj-card">
+          <div class="obj-header">
+            <div class="obj-header-label">Objection 1</div>
+            <div class="obj-header-title">"We Can't Put Our Content in a Cloud AI Tool — Data Security"</div>
+          </div>
+          <div class="obj-body">
+            <div class="obj-why">Why they say it: Banks have the most restrictive data governance postures of any industry. The CISO and InfoSec team have veto power.</div>
+            <div class="obj-response">
+              <div class="obj-response-label">Response</div>
+              <p>"That concern is exactly why we lead with security when we talk to financial services teams. Synthesia holds SOC 2 Type II, ISO 27001, and ISO 42001 certifications — the same baseline that enterprise banks require for cloud infrastructure. At the enterprise tier, we support data residency controls and customer-specific isolation, so your script content and video assets aren't commingled with other customers' environments. I'd suggest bringing your InfoSec lead into our next conversation — we can walk through the Trust Center documentation directly with them."</p>
+              <div class="obj-proof">Proof point: 90% of Fortune 100 companies trust Synthesia; SOC 2 Type II + ISO 27001 + ISO 42001 certified.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-header">
+            <div class="obj-header-label">Objection 2</div>
+            <div class="obj-header-title">"We Have an Internal Video Production Team"</div>
+          </div>
+          <div class="obj-body">
+            <div class="obj-why">Why they say it: Large banks often maintain internal studios for executive communications and flagship content.</div>
+            <div class="obj-response">
+              <div class="obj-response-label">Response</div>
+              <p>"Internal studios are great for high-stakes, high-production-value content — CEO announcements, major campaign videos. Where our customers run into limits is volume and velocity: updating 50 compliance modules after a regulatory change, producing onboarding videos in four languages, or building 30 product training videos after an acquisition. Your studio team likely has a booking queue. Synthesia doesn't have a queue. The two approaches are complementary — your studio handles the flagship content; Synthesia handles the high-volume, high-frequency work your studio can't absorb. What's your team's current turnaround on a standard compliance training video?"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-header">
+            <div class="obj-header-label">Objection 3</div>
+            <div class="obj-header-title">"We Use PowerPoint + Narration and It Works Fine"</div>
+          </div>
+          <div class="obj-body">
+            <div class="obj-why">Why they say it: It does technically work. The L&D buyer may not feel the pain acutely if they've never experienced a faster alternative.</div>
+            <div class="obj-response">
+              <div class="obj-response-label">Response</div>
+              <p>"Slide-deck narration absolutely gets content out the door — and for some use cases, it's the right tool. The question is whether it's working for all your use cases or just the ones you've had time to address. For multilingual content specifically, narrated slides require a full re-record in each language, with a human voiceover artist for each. Synthesia handles that in one workflow. I'm not here to replace your authoring tool — most of our banking customers still use Articulate for their eLearning builds; Synthesia handles the video layer. Can I show you what that workflow looks like for a compliance module?"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-header">
+            <div class="obj-header-label">Objection 4</div>
+            <div class="obj-header-title">"Our Legal/Compliance Team Won't Approve AI-Generated Avatars for Compliance Training"</div>
+          </div>
+          <div class="obj-body">
+            <div class="obj-why">Why they say it: Legitimate concern post-deepfake awareness. Legal teams at banks worry about regulatory perception.</div>
+            <div class="obj-response">
+              <div class="obj-response-label">Response</div>
+              <p>"That's a fair question to get right, and it's worth bringing Legal into a conversation directly. Here's the framing that's worked with other compliance teams: the avatar is a delivery mechanism, not an autonomous agent. Every word in the training video is script-controlled by your team — Legal reviews and approves the content before it renders. The avatar is functionally equivalent to hiring a professional spokesperson or voiceover actor, except it's consistent, scalable, and updatable. Regulators examine the content and documentation quality of training, not the production format. If anything, Synthesia's version control creates a better audit trail than a voiceover recording."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-header">
+            <div class="obj-header-label">Objection 5</div>
+            <div class="obj-header-title">"We Just Signed a 3-Year Deal with Articulate / Cornerstone / [Other Tool]"</div>
+          </div>
+          <div class="obj-body">
+            <div class="obj-why">Why they say it: Budget commitment to an adjacent tool creates perceived conflict, and procurement doesn't want to add another vendor line item.</div>
+            <div class="obj-response">
+              <div class="obj-response-label">Response</div>
+              <p>"Synthesia doesn't replace Articulate or your LMS — it integrates with them. Articulate is your course-authoring shell; your LMS is the delivery and tracking layer. Synthesia is the video creation layer that sits upstream of both. The output is an MP4 that embeds directly into your Articulate courses or deploys natively through your LMS via SCORM or direct link. You're not replacing anything — you're adding a production capability your existing stack doesn't have. Most of our banking customers already have Articulate and Cornerstone in place. The question isn't whether to replace what you have; it's whether the video content you're producing today is keeping pace with your compliance and operational training requirements. Is it?"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL TEMPLATES -->
+      <div class="section">
+        <div class="section-title">2 Outreach Email Templates</div>
+        <p style="margin-bottom:1.25rem;">Both emails are under 150 words. Adjust the bracketed references to the specific account before sending.</p>
+
+        <div class="email-card">
+          <div class="email-header">
+            <div class="email-icon">✉️</div>
+            <div class="email-header-info">
+              <div class="email-header-label">Email 1 — Cold Outreach · Compliance Velocity Angle</div>
+              <div class="email-header-subject">Subject: Compliance training updates at [Bank Name] — how fast is your cycle?</div>
+            </div>
+          </div>
+          <div class="email-body">Hi [First Name],
+
+A question I've been asking L&D leaders at large banks: when a regulatory update — new FinCEN guidance, an OCC exam finding, a CFPB rule change — requires you to update compliance training, how long does it take from guidance to updated content live in your LMS?
+
+For most teams I talk with, it's 4–8 weeks. For smaller teams managing hundreds of modules, it's longer.
+
+Synthesia is an AI video platform that lets compliance and L&D teams update a training video and push it to their LMS in the same day — no studio, no voiceover scheduling, no production queue. We work with several large financial institutions that use it specifically for BSA/AML and regulatory training updates.
+
+Worth 20 minutes to show you what that looks like for a bank your size?
+
+[Your name]</div>
+        </div>
+
+        <div class="email-card">
+          <div class="email-header">
+            <div class="email-icon">✉️</div>
+            <div class="email-header-info">
+              <div class="email-header-label">Email 2 — Follow-Up · Insight + Use Case</div>
+              <div class="email-header-subject">Subject: The cost of a 60-day training lag at a regulated bank</div>
+            </div>
+          </div>
+          <div class="email-body">Hi [First Name],
+
+Following up on my last note. One data point that tends to land with compliance training leaders:
+
+Regulators imposed $4.5 billion in fines on banks in 2024 (LexisNexis Risk Solutions). A material portion of enforcement actions cite training gaps — outdated content, inconsistent delivery, or incomplete documentation.
+
+The teams I talk with at banks your size aren't training late because they don't care. They're late because producing video-based training at the volume compliance requires — especially across multiple languages and multiple channels — is structurally hard with traditional tools.
+
+What we do: AI video creation that lets your team produce compliance training content at the speed regulations demand, with version control that holds up in an exam.
+
+One specific use case that might be relevant to [Bank Name]: [customize — e.g., "your Southeast branch footprint and Spanish-language workforce" / "post-acquisition integration training" / "your BSA/AML program rebuild"].
+
+Happy to show you a 10-minute demo. Would Thursday or Friday afternoon work?
+
+[Your name]</div>
+          <div class="email-note">Customize the bracketed use case before sending — specificity is what makes this land.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

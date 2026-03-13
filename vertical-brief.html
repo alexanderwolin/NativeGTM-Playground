@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertical Brief — Banking | Synthesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo-100: #F8FAFF;
+      --indigo-200: #E3EBFF;
+      --indigo-300: #D5DEFD;
+      --indigo-500: #8098F9;
+      --indigo-600: #465EDC;
+      --indigo-700: #2F3E96;
+      --grey-100:   #F4F6FA;
+      --grey-200:   #E6EAF4;
+      --grey-300:   #D1D6E5;
+      --grey-600:   #5969AF;
+      --dark:       #1D2041;
+      --white:      #FFFFFF;
+      --shadow:     rgba(29,32,65,0.08);
+      --font: 'Plus Jakarta Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--indigo-100);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo-600); }
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--indigo-700); }
+
+    /* LAYOUT */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--indigo-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      background: var(--indigo-200);
+      border: 1px solid var(--indigo-300);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    .page-header h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .page-header .subtitle {
+      font-size: 0.9375rem;
+      color: var(--grey-600);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .meta-badge {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--grey-300);
+      background: var(--white);
+      color: var(--grey-600);
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.875rem;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+    .verdict-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+
+    /* CONTENT */
+    .content { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .section {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 1.5rem 0 0.75rem;
+    }
+    .section-sub:first-child { margin-top: 0; }
+
+    p { font-size: 0.9375rem; color: #3d4570; line-height: 1.7; margin-bottom: 0.875rem; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--dark); font-weight: 600; }
+
+    /* STAT CARDS */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .stat-card {
+      background: var(--indigo-100);
+      border: 1px solid var(--indigo-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--indigo-600);
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label { font-size: 0.8125rem; color: var(--grey-600); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 0.75rem; border: 1px solid var(--grey-200); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th {
+      background: var(--grey-100);
+      color: var(--grey-600);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--grey-200); color: #3d4570; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--indigo-100); }
+
+    /* LIST */
+    ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0; }
+    ul li {
+      display: flex;
+      gap: 0.625rem;
+      font-size: 0.9375rem;
+      color: #3d4570;
+      line-height: 1.6;
+    }
+    ul li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--indigo-500);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* VERDICT */
+    .verdict-section {
+      background: linear-gradient(135deg, var(--indigo-700) 0%, #1a2a7a 100%);
+      border-radius: 1rem;
+      padding: 2rem;
+      color: white;
+    }
+    .verdict-section .section-title {
+      color: white;
+      border-bottom-color: rgba(255,255,255,0.15);
+    }
+    .verdict-section p { color: rgba(255,255,255,0.85); }
+    .verdict-section strong { color: white; }
+    .verdict-section .section-sub { color: white; }
+    .verdict-section ul li { color: rgba(255,255,255,0.85); }
+    .verdict-section ul li::before { background: #8098F9; }
+    .verdict-reason {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-reason-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--indigo-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.375rem;
+    }
+    .risk-item {
+      background: rgba(239,68,68,0.12);
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .risk-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fca5a5;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.375rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      Synthesia GTM
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="#465EDC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to playbook
+    </a>
+  </nav>
+
+  <div class="page">
+
+    <div class="page-header">
+      <div class="eyebrow">Strategic Research</div>
+      <h1>Banking Vertical Brief</h1>
+      <div class="subtitle">Strategic Analyst Briefing · North American Financial Services</div>
+      <div class="meta-row">
+        <span class="meta-badge">Prepared for: Sales Leadership / CRO Review</span>
+        <span class="meta-badge">March 2026</span>
+        <span class="verdict-badge"><span class="verdict-dot"></span>Verdict: GO</span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- MARKET SIZING -->
+      <div class="section">
+        <div class="section-title">Market Sizing</div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value">$98B</div>
+            <div class="stat-label">US Corporate L&D spend (2024)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$28.6B</div>
+            <div class="stat-label">Global LMS market (2025)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$4–6B</div>
+            <div class="stat-label">TAM: NA Financial Services video/eLearning</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$7.5–20M</div>
+            <div class="stat-label">SAM ARR (first contract generation)</div>
+          </div>
+        </div>
+
+        <div class="section-sub">TAM — Total Addressable Market</div>
+        <p>The US corporate L&D market reached approximately <strong>$98 billion in total spend in 2024</strong>, with external vendor spend jumping 23% year-over-year. Financial services is one of the top two verticals by per-employee training investment, driven almost entirely by compliance mandates.</p>
+        <p>Corporate video production for a single professional 2–3 minute video runs <strong>$4,000–$20,000 per finished asset</strong> using traditional production. At scale — hundreds of compliance modules, onboarding videos, product training — production costs alone become a six- to seven-figure annual line item for large banks.</p>
+        <p><strong>TAM estimate:</strong> ~$4–6B annually across North American financial services for video/eLearning content creation spend.</p>
+
+        <div class="section-sub">SAM — Serviceable Addressable Market</div>
+        <p>Focus: US-headquartered banking and financial services firms with <strong>10,000+ employees</strong>. Approximately <strong>40–50 US banking companies</strong> meet this threshold — the 6 megabanks, large regionals (PNC, Capital One, Truist), and large non-bank financials (Goldman, Schwab, Fidelity, USAA).</p>
+        <p>At average contract values of <strong>$150,000–$400,000 ARR</strong>, total SAM opportunity is approximately <strong>$7.5M–$20M ARR</strong> in the first contract generation.</p>
+
+        <div class="section-sub">SOM — Serviceable Obtainable Market (12–24 months)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tier</th><th>Examples</th><th>Employee Range</th><th>Estimated ACV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mega-bank</strong></td><td>JPMorgan, BofA, Wells, Citi</td><td>200K–320K</td><td>$300K–$600K+</td></tr>
+              <tr><td><strong>Large regional</strong></td><td>PNC, Capital One, Truist, US Bank</td><td>50K–100K</td><td>$150K–$300K</td></tr>
+              <tr><td><strong>Mid-regional</strong></td><td>Citizens, Fifth Third, Regions, KeyCorp</td><td>15K–50K</td><td>$80K–$150K</td></tr>
+              <tr><td><strong>Non-bank financial</strong></td><td>Goldman, Schwab, USAA, Fidelity</td><td>30K–85K</td><td>$100K–$200K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Year 1:</strong> 3–5 new banking logos at $150K–$300K ACV = <strong>$450K–$1.5M ARR</strong><br>
+        <strong>Year 2:</strong> 8–12 logos with reference velocity = <strong>$1.5M–$4M ARR</strong></p>
+      </div>
+
+      <!-- CONTENT DYNAMICS -->
+      <div class="section">
+        <div class="section-title">Content Dynamics</div>
+
+        <div class="section-sub">L&D Spend in Banking</div>
+        <p>The average US organization spent <strong>$1,283 per employee on workplace learning in 2023</strong>. Financial services firms consistently spend above this average. The average financial services organization spends <strong>$30.9 million annually on compliance-related costs</strong>. Large banks (20,000+ employees) typically spend <strong>over $200 million annually on compliance</strong>, approximately 2.9% of non-interest expenses.</p>
+
+        <div class="section-sub">Compliance Training: The Non-Negotiable Driver</div>
+        <p>Banking compliance training is federally mandated. Key frameworks requiring ongoing, documented employee training:</p>
+        <ul>
+          <li><strong>BSA/AML:</strong> FFIEC requires ongoing role-specific training for all banking employees, documented and refreshed when regulations change. FinCEN AML rule extension (effective January 1, 2028) is pulling investment advisers in for the first time.</li>
+          <li><strong>FINRA Rule 3310:</strong> Requires broker-dealers to establish AML compliance programs including training for all appropriate persons.</li>
+          <li><strong>OCC / Federal Reserve examination standards:</strong> BSA/AML training quality is a standard examination area; deficiencies result in enforcement actions.</li>
+          <li><strong>CFPB Section 1071:</strong> New small business lending data collection rules — Tier 1 lenders must comply by July 2026.</li>
+          <li><strong>SEC / FINRA continuing education:</strong> Annual requirements for registered representatives.</li>
+        </ul>
+        <p>The cost of non-compliance: <strong>regulators imposed $4.5 billion in fines on banks in 2024</strong>. Financial crime compliance costs US and Canadian institutions <strong>$61 billion annually</strong>.</p>
+
+        <div class="section-sub">Current Training Delivery Stack</div>
+        <p>Most banks' content production is a patchwork: Articulate 360 for eLearning, internal studios or agencies for flagship video, screen recording for software training. <strong>Slide-deck-based eLearning is dominant</strong> — video is used primarily for executive comms, not routine compliance modules, largely because production is slow and expensive.</p>
+        <p>The gap Synthesia fills: <strong>rapid, scalable video at the cadence compliance and ops require</strong>, without the cost and lead time of production studios.</p>
+      </div>
+
+      <!-- URGENCY DRIVERS -->
+      <div class="section">
+        <div class="section-title">Urgency Drivers</div>
+        <p>What is creating demand pressure right now:</p>
+        <ul>
+          <li><strong>Regulatory velocity.</strong> BSA/AML examination changes (effective February 2026), FinCEN's extension to investment advisers (2028 deadline), and CFPB Section 1071 (Tier 1: July 2026) are forcing compliance training rebuilds in real time.</li>
+          <li><strong>Retail banking turnover crisis.</strong> 60% of retail bank tellers leave within 12 months; 15% within 90 days. Banks take 40–45 days to fill vacancies. At $4,000+ per hire in onboarding costs, video-based training that reduces time-to-competency has a direct ROI case.</li>
+          <li><strong>M&A integration wave.</strong> US banking saw 130 completed M&A transactions in 2024. Each creates immediate, large-scale need for unified training and rebranded compliance modules — often on a compressed timeline.</li>
+          <li><strong>Digital transformation / reskilling mandate.</strong> 78% of banking leaders are prioritizing upskilling; nearly 70% of roles require new digital skills. Banks are retraining tellers as digital-banking advisors at a velocity internal studios cannot match.</li>
+          <li><strong>Distributed workforce complexity.</strong> JPMorgan has ~5,000 US branches; BofA 3,800+; Wells Fargo 4,500+. Consistent, multilingual content delivery across this footprint is structurally difficult with current tools.</li>
+          <li><strong>Cost pressure on production.</strong> Traditional corporate video runs $4,000–$20,000 per asset. A compliance refresh requiring 50 updated modules costs $200K–$1M in production alone. AI video reduces this by 80–90% while enabling same-day updates.</li>
+        </ul>
+      </div>
+
+      <!-- BUYER READINESS -->
+      <div class="section">
+        <div class="section-title">Buyer Readiness Assessment</div>
+        <p><strong>Assessment: Mixed — closer to latent demand than active buying.</strong></p>
+        <ul>
+          <li>Banks are <strong>actively buying LMS platforms and authoring tools</strong> (Articulate, Cornerstone, SAP SuccessFactors). Established budgets for content tooling exist.</li>
+          <li>They are <strong>not yet actively searching for "AI video"</strong> as a category — most L&D buyers have awareness but have not issued RFPs or built business cases yet.</li>
+          <li><strong>Compliance events create urgency</strong> that shortens the sales cycle. A regulatory change or M&A announcement creates an immediate need that bypasses normal annual budget cycles.</li>
+          <li><strong>Budget readiness:</strong> Large banks spend $200M+ on compliance annually. Even small reallocation from agency/studio to AI video creates a 10x ROI case. Budget is not the constraint — IT security approval and legal sign-off are the primary friction points.</li>
+        </ul>
+      </div>
+
+      <!-- COMPETITIVE LANDSCAPE -->
+      <div class="section">
+        <div class="section-title">Competitive Landscape</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Competitor</th><th>Category</th><th>Banking Presence</th><th>Synthesia Differentiation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Articulate 360</strong></td><td>Authoring/eLearning</td><td>Dominant (Wells Fargo, Morgan Stanley)</td><td>Synthesia is additive — video integrates with SCORM/LMS output</td></tr>
+              <tr><td><strong>Camtasia / TechSmith</strong></td><td>Screen recording</td><td>Moderate</td><td>Avatar-led video vs. screen capture; no AI avatars, no multi-language at scale</td></tr>
+              <tr><td><strong>Vyond</strong></td><td>Animated explainer</td><td>Low-moderate</td><td>Photorealistic avatars vs. cartoon animation; enterprise security posture; SOC 2 Type II</td></tr>
+              <tr><td><strong>Internal production studios</strong></td><td>Custom video</td><td>High (large banks)</td><td>Speed: days vs. weeks; cost: 80–90% reduction; no studio capacity constraint</td></tr>
+              <tr><td><strong>Video agencies</strong></td><td>Custom video</td><td>High (project-by-project)</td><td>Same as above; plus in-house control without agency dependency</td></tr>
+              <tr><td><strong>LMS vendors</strong></td><td>Content + delivery</td><td>High</td><td>LMS is delivery layer; Synthesia is creation layer — complementary</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-sub">How Synthesia Wins in Regulated Industries</div>
+        <ul>
+          <li><strong>SOC 2 Type II + ISO 27001 + ISO 42001:</strong> Triple compliance certification addresses IT security and InfoSec blockers directly. 90% of Fortune 100 trusted.</li>
+          <li><strong>Content controls:</strong> No hallucinated content — scripts are human-authored; AI handles avatar synthesis and voice, not content generation. This matters to Legal/Compliance reviewers.</li>
+          <li><strong>Audit trail:</strong> Version control on video content enables documentation of what training said and when it changed — directly relevant to BSA/AML exam preparation.</li>
+          <li><strong>On-prem / data residency options:</strong> Addresses "our data can't leave our environment" objections at enterprise tier.</li>
+        </ul>
+      </div>
+
+      <!-- VERDICT -->
+      <div class="verdict-section">
+        <div class="section-title">Verdict: GO — Tier 1 Vertical Priority</div>
+
+        <div class="section-sub">Top 3 Reasons</div>
+        <div class="verdict-reason">
+          <div class="verdict-reason-num">Reason 1</div>
+          <p><strong>Compliance training velocity is a structural problem, not a preference problem.</strong> Regulations change faster than internal studios or agency workflows can respond. Synthesia's update speed is a direct solution to a regulatory examination risk.</p>
+        </div>
+        <div class="verdict-reason">
+          <div class="verdict-reason-num">Reason 2</div>
+          <p><strong>TAM/SAM is concentrated and accessible.</strong> Forty to fifty accounts represent $10M+ in SAM. These are named, addressable companies with identifiable buyers and procurement processes. This is not a long-tail market.</p>
+        </div>
+        <div class="verdict-reason">
+          <div class="verdict-reason-num">Reason 3</div>
+          <p><strong>Budget exists; it's currently allocated to slower, more expensive alternatives.</strong> Banks are already spending on content production. The ROI case (80–90% cost reduction, same-day updates) is credible and quantifiable.</p>
+        </div>
+
+        <div class="section-sub" style="margin-top:1.5rem;">2 Risks to Monitor</div>
+        <div class="risk-item">
+          <div class="risk-label">Risk 1</div>
+          <p><strong>IT security and Legal/Compliance approval velocity.</strong> Large banks have multi-stakeholder approval processes for new SaaS vendors. A deal can stall for 6–12 months in security review. Mitigation: engage InfoSec early, lead with certifications (SOC 2 Type II, ISO 27001), and target banks already using other cloud-based content tools.</p>
+        </div>
+        <div class="risk-item">
+          <div class="risk-label">Risk 2</div>
+          <p><strong>"We have Articulate, that's our video tool" conflation.</strong> Some L&D buyers don't yet distinguish between eLearning authoring (Articulate) and AI video creation (Synthesia). Positioning work is needed upfront to establish Synthesia as a complement to the existing stack, not a rip-and-replace.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
